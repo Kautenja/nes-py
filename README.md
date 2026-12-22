@@ -11,6 +11,10 @@
 [![Stable][pypi-status]][pypi-home]
 [![Format][pypi-format]][pypi-home]
 [![License][pypi-license]](LICENSE)
+[![DOI][zenodo-badge]][zenodo]
+
+[zenodo-badge]: https://zenodo.org/badge/DOI/10.5281/zenodo.25517442.svg
+[zenodo]: https://doi.org/10.5281/zenodo.25517442
 
 [build-status]: https://github.com/Kautenja/nes-py/actions/workflows/ci.yml/badge.svg?branch=master
 [ci-server]: https://github.com/Kautenja/nes-py/actions/workflows/ci.yml
@@ -431,6 +435,8 @@ Please also identify the software version or commit used in your research.
   year = {2018},
 }
 ```
+
+The [Zenodo software archive][zenodo] links all releases under one DOI.
 
 ## Licensing
 

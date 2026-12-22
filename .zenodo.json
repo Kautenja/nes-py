@@ -1,0 +1,22 @@
+{
+  "title": "NES-py: An NES Emulator and Gymnasium Interface",
+  "upload_type": "software",
+  "description": "nes-py is a native Nintendo Entertainment System emulator with a Gymnasium interface for reinforcement learning, scripted gameplay, emulator experimentation, and custom environment design. The MIT license covers original project code. It excludes game ROMs and third-party assets. See LICENSING.md for scope and third-party notices.",
+  "creators": [
+    {
+      "name": "Kauten, Christian",
+      "affiliation": "Arhythmetic Units",
+      "orcid": "0000-0002-5703-4696"
+    }
+  ],
+  "license": "mit",
+  "keywords": [
+    "Nintendo Entertainment System",
+    "emulation",
+    "reinforcement learning",
+    "Gymnasium",
+    "Python",
+    "C++"
+  ],
+  "language": "eng"
+}

@@ -12,7 +12,11 @@ abstract: >-
 authors:
   - family-names: Kauten
     given-names: Christian
+    affiliation: Arhythmetic Units
+    orcid: "https://orcid.org/0000-0002-5703-4696"
 repository-code: "https://github.com/Kautenja/nes-py"
+version: "9.0.1"
+date-released: "2026-06-10"
 url: "https://github.com/Kautenja/nes-py"
 license: MIT
 keywords:
@@ -28,6 +32,8 @@ preferred-citation:
   authors:
     - family-names: Kauten
       given-names: Christian
+      affiliation: Arhythmetic Units
+      orcid: "https://orcid.org/0000-0002-5703-4696"
   publisher:
     name: GitHub
   year: 2018

@@ -19,6 +19,7 @@ Emulator::Snapshot::Snapshot() :
     picture_bus(),
     cpu(),
     ppu(),
+    controllers(),
     mapper(nullptr) { }
 
 Emulator::Snapshot::Snapshot(const Snapshot& other) :
@@ -26,7 +27,10 @@ Emulator::Snapshot::Snapshot(const Snapshot& other) :
     picture_bus(other.picture_bus),
     cpu(other.cpu),
     ppu(other.ppu),
-    mapper(other.mapper == nullptr ? nullptr : other.mapper->clone()) { }
+    mapper(other.mapper == nullptr ? nullptr : other.mapper->clone()) {
+    controllers[0] = other.controllers[0];
+    controllers[1] = other.controllers[1];
+}
 
 Emulator::Snapshot& Emulator::Snapshot::operator=(const Snapshot& other) {
     if (this != &other) {
@@ -34,6 +38,8 @@ Emulator::Snapshot& Emulator::Snapshot::operator=(const Snapshot& other) {
         picture_bus = other.picture_bus;
         cpu = other.cpu;
         ppu = other.ppu;
+        controllers[0] = other.controllers[0];
+        controllers[1] = other.controllers[1];
         mapper = other.mapper == nullptr ? nullptr : other.mapper->clone();
     }
     return *this;
@@ -126,6 +132,8 @@ void Emulator::backup() {
     backup_picture_bus = snapshot.picture_bus;
     backup_cpu = snapshot.cpu;
     backup_ppu = snapshot.ppu;
+    backup_controllers[0] = snapshot.controllers[0];
+    backup_controllers[1] = snapshot.controllers[1];
 }
 
 void Emulator::restore() {
@@ -138,6 +146,8 @@ void Emulator::restore() {
     snapshot.picture_bus = backup_picture_bus;
     snapshot.cpu = backup_cpu;
     snapshot.ppu = backup_ppu;
+    snapshot.controllers[0] = backup_controllers[0];
+    snapshot.controllers[1] = backup_controllers[1];
     load_state(snapshot);
 }
 
@@ -150,6 +160,8 @@ Emulator::Snapshot Emulator::save_state() const {
     snapshot.picture_bus = picture_bus.save_state();
     snapshot.cpu = cpu;
     snapshot.ppu = ppu.save_state();
+    snapshot.controllers[0] = controllers[0];
+    snapshot.controllers[1] = controllers[1];
     return snapshot;
 }
 
@@ -167,6 +179,8 @@ void Emulator::load_state(const Snapshot& snapshot) {
     picture_bus.load_state(snapshot.picture_bus);
     cpu = snapshot.cpu;
     ppu.load_state(snapshot.ppu);
+    controllers[0] = snapshot.controllers[0];
+    controllers[1] = snapshot.controllers[1];
     wire_mapper();
     synchronize_mapper_mirroring();
 }

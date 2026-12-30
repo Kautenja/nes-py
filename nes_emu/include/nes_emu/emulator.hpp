@@ -53,6 +53,8 @@ class Emulator {
     CPU backup_cpu;
     /// the emulators' PPU
     PPU::Snapshot backup_ppu;
+    /// the two controllers' serial read state in the backup snapshot
+    Controller backup_controllers[2];
     /// the mapper state captured in the backup snapshot
     std::unique_ptr<Mapper> backup_mapper;
     /// cached mapper capability flag for CPU-cycle hook dispatch
@@ -87,6 +89,7 @@ class Emulator {
         PictureBus::State picture_bus;
         CPU cpu;
         PPU::Snapshot ppu;
+        Controller controllers[2];
         std::unique_ptr<Mapper> mapper;
 
         Snapshot();

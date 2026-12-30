@@ -22,7 +22,7 @@ void require_controller_state_restored(bool use_backup) {
     NES::MainBus& bus = NES::EmulatorInspector::bus(emulator);
 
     bus.write(NES::JOY1, 1);
-    bus.write(NES::IOY1, 0); // strobe off latches both controllers
+    bus.write(NES::JOY1, 0); // strobe off latches both controllers
     REQUIRE(bus.read(NES::JOY1) == 0x41); // bit 0 of 0x05
     REQUIRE(bus.read(NES::JOY2) == 0x40); // bit 0 of 0x0a
 

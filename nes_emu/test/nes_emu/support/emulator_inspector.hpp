@@ -33,6 +33,10 @@ struct EmulatorInspector {
         return emulator.cpu.save_state();
     }
 
+    static MainBus& bus(Emulator& emulator) {
+        return emulator.bus;
+    }
+
     static MainBus::State bus_state(const Emulator& emulator) {
         return emulator.bus.save_state();
     }
